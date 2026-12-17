@@ -1,0 +1,14 @@
+# Environment variables (Kriteria R2: .env tidak di-commit)
+.env
+
+# Uploaded user media
+uploads/receipts/*
+!uploads/receipts/.gitkeep
+!uploads/receipts/sample_struk_kantin.png
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

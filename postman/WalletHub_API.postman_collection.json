@@ -1,0 +1,296 @@
+{
+  "info": {
+    "name": "FinTracker API (T3 - Financial Tracker)",
+    "description": "Koleksi REST API untuk Final Project EF234301 Pemrograman Web A — Topik T3 Financial Tracker.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000" },
+    { "key": "token", "value": "" },
+    { "key": "walletId", "value": "1" },
+    { "key": "categoryId", "value": "3" },
+    { "key": "transactionId", "value": "1" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      { "key": "token", "value": "{{token}}", "type": "string" }
+    ]
+  },
+  "item": [
+    {
+      "name": "System",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.data && res.data.token) { pm.collectionVariables.set('token', res.data.token); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Pengguna Baru\",\n  \"email\": \"baru@fintracker.test\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Login (Demo User)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.data && res.data.token) { pm.collectionVariables.set('token', res.data.token); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"demo@fintracker.test\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Get Current User (Me)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auth/me"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Wallets",
+      "item": [
+        {
+          "name": "List Wallets",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/wallets" }
+        },
+        {
+          "name": "Create Wallet",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"OVO\",\n  \"type\": \"e-wallet\",\n  \"balance\": 250000,\n  \"currency\": \"IDR\"\n}"
+            },
+            "url": "{{baseUrl}}/api/wallets"
+          }
+        },
+        {
+          "name": "Get Wallet Detail",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/wallets/{{walletId}}" }
+        },
+        {
+          "name": "Update Wallet",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Dompet Tunai Utama\",\n  \"balance\": 500000\n}"
+            },
+            "url": "{{baseUrl}}/api/wallets/{{walletId}}"
+          }
+        },
+        {
+          "name": "Delete Wallet",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/wallets/{{walletId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "List Categories",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/categories" }
+        },
+        {
+          "name": "Create Category",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hiburan\",\n  \"type\": \"expense\",\n  \"icon\": \"film\",\n  \"color\": \"#ec4899\"\n}"
+            },
+            "url": "{{baseUrl}}/api/categories"
+          }
+        },
+        {
+          "name": "Update Category",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hiburan & Game\",\n  \"color\": \"#db2777\"\n}"
+            },
+            "url": "{{baseUrl}}/api/categories/{{categoryId}}"
+          }
+        },
+        {
+          "name": "Delete Category",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/categories/{{categoryId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Transactions",
+      "item": [
+        {
+          "name": "List Transactions (with Filters)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/transactions?wallet_id=1&start_date=2026-11-01&end_date=2026-12-31&page=1&limit=20"
+          }
+        },
+        {
+          "name": "Create Transaction (JSON)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"wallet_id\": 1,\n  \"category_id\": 3,\n  \"type\": \"expense\",\n  \"amount\": 35000,\n  \"transaction_date\": \"2026-12-08\",\n  \"note\": \"Makan siang ayam geprek\"\n}"
+            },
+            "url": "{{baseUrl}}/api/transactions"
+          }
+        },
+        {
+          "name": "Create Transaction (Multipart + Receipt)",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "wallet_id", "value": "1", "type": "text" },
+                { "key": "category_id", "value": "3", "type": "text" },
+                { "key": "type", "value": "expense", "type": "text" },
+                { "key": "amount", "value": "42000", "type": "text" },
+                { "key": "transaction_date", "value": "2026-12-08", "type": "text" },
+                { "key": "note", "value": "Kopi + struk", "type": "text" },
+                { "key": "receipt", "type": "file", "src": "" }
+              ]
+            },
+            "url": "{{baseUrl}}/api/transactions"
+          }
+        },
+        {
+          "name": "Update Transaction",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 40000,\n  \"note\": \"Makan siang (koreksi harga)\"\n}"
+            },
+            "url": "{{baseUrl}}/api/transactions/{{transactionId}}"
+          }
+        },
+        {
+          "name": "Upload/Replace Receipt",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "receipt", "type": "file", "src": "" }
+              ]
+            },
+            "url": "{{baseUrl}}/api/transactions/{{transactionId}}/receipt"
+          }
+        },
+        {
+          "name": "Delete Receipt",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/transactions/{{transactionId}}/receipt" }
+        },
+        {
+          "name": "Delete Transaction",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/transactions/{{transactionId}}" }
+        },
+        {
+          "name": "Batch Sync Offline Transactions",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transactions\": [\n    {\n      \"client_id\": \"offline-uuid-001\",\n      \"wallet_id\": 1,\n      \"category_id\": 3,\n      \"type\": \"expense\",\n      \"amount\": 20000,\n      \"transaction_date\": \"2026-12-08\",\n      \"note\": \"Dibuat saat offline\"\n    }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/api/sync/transactions"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Summary & Charts",
+      "item": [
+        {
+          "name": "Summary Cards (Balance, Income, Expense)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/summary?start_date=2026-11-01&end_date=2026-12-31"
+          }
+        },
+        {
+          "name": "Summary by Category (Pie/Bar Chart)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/summary/by-category?type=expense&start_date=2026-11-01&end_date=2026-12-31"
+          }
+        },
+        {
+          "name": "Summary by Month (Line/Bar Chart)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/summary/by-month?year=2026"
+          }
+        }
+      ]
+    }
+  ]
+}

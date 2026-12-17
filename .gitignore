@@ -1,0 +1,29 @@
+# Environment Variables (Kriteria R2: .env tidak di-commit)
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Dependencies & Build Artifacts
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+
+# Local Database Fallback & User Uploads
+.mysql-local-data/
+backend/uploads/receipts/*
+!backend/uploads/receipts/.gitkeep
+!backend/uploads/receipts/sample_struk_kantin.png
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
