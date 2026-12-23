@@ -15,7 +15,7 @@ Final Project **EF234301 Pemrograman Web A** — Departemen Teknik Informatika, 
 - **Backend Base API URL (HTTPS)**: *(Isi URL API setelah deploy)*
 - **Video Demo (≤ 5 Menit)**: *(Isi link video demo)*
 - **Link Sketsa Awal**: [Google Drive — Sketsa WalletHub](https://drive.google.com/file/d/1TvmJXofxs7-B_a6wqklGOADVBmgpB7zf/view?usp=sharing)
-- **PDF Laporan Akhir Proyek**: [`docs/Laporan_Akhir_WalletHub.pdf`](./docs/Laporan_Akhir_WalletHub.pdf)
+- **PDF Laporan Akhir Proyek**: [`Laporan_Akhir_FP_5025251205_5025251201_WalletHub.pdf`](./Laporan_Akhir_FP_5025251205_5025251201_WalletHub.pdf)
 - **Laporan Hasil Pengujian Lengkap**: [`docs/HASIL_PENGUJIAN.md`](./docs/HASIL_PENGUJIAN.md)
 - **Koleksi Postman API**: [`postman/WalletHub_API.postman_collection.json`](./postman/WalletHub_API.postman_collection.json)
 
@@ -64,6 +64,7 @@ Setiap pencatatan pemasukan maupun pengeluaran secara otomatis menyesuaikan sald
 ```text
 FP_5025251205_5025251201_WalletHub/
 ├── README.md                     # Dokumentasi utama, ERD, dan daftar endpoint
+├── Laporan_Akhir_FP_5025251205_5025251201_WalletHub.pdf # PDF Laporan Akhir lengkap
 ├── .gitignore                    # Mengabaikan .env, node_modules, dist, uploads
 ├── start-dev.ps1                 # Launcher 1-perintah untuk menjalankan lokal
 ├── database/
