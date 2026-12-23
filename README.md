@@ -13,7 +13,7 @@ Final Project **EF234301 Pemrograman Web A** — Departemen Teknik Informatika, 
 
 - **Production URL (HTTPS)**: *(Isi URL production setelah deploy)*
 - **Backend Base API URL (HTTPS)**: *(Isi URL API setelah deploy)*
-- **Video Demo (≤ 5 Menit)**: *(Isi link video demo)*
+- **Video Demo (≤ 5 Menit)**: [Google Drive — Video Demo WalletHub](https://drive.google.com/file/d/1xcYIKL7L6P-Za9MKTaZZDPnwT6d5ushD/view?usp=sharing)
 - **Link Sketsa Awal**: [Google Drive — Sketsa WalletHub](https://drive.google.com/file/d/1TvmJXofxs7-B_a6wqklGOADVBmgpB7zf/view?usp=sharing)
 - **PDF Laporan Akhir Proyek**: [`Laporan_Akhir_FP_5025251205_5025251201_WalletHub.pdf`](./Laporan_Akhir_FP_5025251205_5025251201_WalletHub.pdf)
 - **Laporan Hasil Pengujian Lengkap**: [`docs/HASIL_PENGUJIAN.md`](./docs/HASIL_PENGUJIAN.md)
